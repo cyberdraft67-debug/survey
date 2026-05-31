@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent Voice — Pakistan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0e1a;
+    --bg-card: #111627;
+    --text: #f0f0f5;
+    --text-dim: #9a9fba;
+    --gold: #d4a853;
+    --gold-glow: rgba(212,168,83,0.15);
+    --border: rgba(255,255,255,0.06);
+  }
+
+  html, body {
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .page {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px 20px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.8s ease;
+    z-index: 1; overflow-y: auto;
+  }
+
+  .page.active { opacity: 1; pointer-events: auto; z-index: 10; }
+
+  .page-inner { width: 100%; max-width: 520px; text-align: center; }
+
+  .progress-wrap { width: 100%; max-width: 520px; margin-bottom: 40px; }
+  .progress-label { font-size: 12px; font-weight: 500; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; text-align: center; }
+  .progress-bar { width: 100%; height: 3px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--gold); border-radius: 3px; transition: width 0.6s ease; }
+
+  h1 { font-size: 28px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 16px; }
+  h1 .gold { color: var(--gold); }
+
+  .subheading { font-size: 16px; font-weight: 400; color: var(--text-dim); line-height: 1.6; margin-bottom: 12px; }
+  .privacy-note { font-size: 12px; color: rgba(154,159,186,0.6); line-height: 1.6; max-width: 400px; margin: 0 auto 36px; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold); color: #0a0e1a;
+    font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 600;
+    padding: 16px 40px; border: none; border-radius: 60px; cursor: pointer; transition: all 0.3s ease;
+  }
+  .btn-primary:hover { background: #e0b45e; transform: translateY(-1px); box-shadow: 0 8px 30px rgba(212,168,83,0.25); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .question-text { font-size: 20px; font-weight: 500; line-height: 1.5; margin-bottom: 36px; letter-spacing: -0.01em; }
+  .question-text em { color: var(--gold); font-style: italic; }
+
+  .options-list { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+
+  .option-btn {
+    position: relative; width: 100%; display: flex; align-items: center; gap: 16px;
+    padding: 20px 22px; background: rgba(17,22,39,0.7); border: 1.5px solid rgba(255,255,255,0.07);
+    border-radius: 16px; color: var(--text); font-family: 'Inter', sans-serif;
+    font-size: 15px; font-weight: 400; cursor: pointer; transition: all 0.35s ease;
+    text-align: left; line-height: 1.5; -webkit-tap-highlight-color: transparent;
+  }
+
+  .option-radio { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.18); position: relative; transition: all 0.35s ease; }
+  .option-radio::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); width: 10px; height: 10px; border-radius: 50%; background: var(--gold); transition: transform 0.3s ease; }
+
+  .option-intensity { flex-shrink: 0; display: flex; gap: 3px; align-items: center; margin-left: auto; }
+  .option-intensity span { display: block; width: 4px; border-radius: 2px; background: rgba(255,255,255,0.08); transition: background 0.35s ease; }
+
+  .option-btn:hover { background: var(--gold-glow); border-color: rgba(212,168,83,0.25); }
+  .option-btn:hover .option-radio { border-color: rgba(212,168,83,0.5); }
+
+  .option-btn.selected { background: rgba(212,168,83,0.1); border-color: var(--gold); }
+  .option-btn.selected .option-radio { border-color: var(--gold); }
+  .option-btn.selected .option-radio::after { transform: translate(-50%, -50%) scale(1); }
+  .option-btn.selected .option-intensity span { background: var(--gold); }
+  .option-btn.selected .option-label { color: var(--gold); font-weight: 500; }
+
+  @keyframes selectPulse { 0% { box-shadow: 0 0 0 0 rgba(212,168,83,0.3); } 100% { box-shadow: 0 0 0 14px rgba(212,168,83,0); } }
+  .option-btn.pulsing { animation: selectPulse 0.5s ease-out; }
+
+  .reveal-line { opacity: 0; transform: translateY(14px); transition: opacity 1s ease, transform 1s ease; margin-bottom: 30px; line-height: 1.65; font-size: 18px; font-weight: 500; }
+  .reveal-line.visible { opacity: 1; transform: translateY(0); }
+  .reveal-line.gold { color: var(--gold); font-weight: 600; font-size: 19px; }
+
+  .reveal-btn-wrap { opacity: 0; transform: translateY(10px); transition: opacity 0.8s ease, transform 0.8s ease; margin-top: 44px; text-align: center; }
+  .reveal-btn-wrap.visible { opacity: 1; transform: translateY(0); }
+
+  .final-paragraph { font-size: 15px; font-weight: 400; color: var(--text-dim); line-height: 1.8; margin-bottom: 20px; }
+  .final-highlight { font-size: 20px; font-weight: 600; color: var(--gold); line-height: 1.4; margin: 36px 0; letter-spacing: -0.01em; }
+  .final-cta { margin-top: 28px; }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 24px; }
+    .question-text { font-size: 18px; }
+    .option-btn { padding: 17px 18px; font-size: 14px; gap: 14px; }
+    .option-radio { width: 20px; height: 20px; }
+    .option-radio::after { width: 9px; height: 9px; }
+    .final-highlight { font-size: 18px; }
+    .reveal-line { font-size: 16px; }
+    .reveal-line.gold { font-size: 17px; }
+  }
+
+  .page::before { content: ''; position: fixed; top: -200px; left: 50%; transform: translateX(-50%); width: 600px; height: 400px; background: radial-gradient(ellipse, rgba(212,168,83,0.03) 0%, transparent 70%); pointer-events: none; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: Opening -->
+<div class="page active" id="page1">
+  <div class="page-inner">
+    <h1>A question for every<br><span class="gold">Pakistani parent.</span></h1>
+    <p class="subheading">This takes 2 minutes. No selling. No signup. No email required.</p>
+    <p class="privacy-note">Your answers are completely private. No data will be shared with anyone. All responses are deleted after the survey is complete.</p>
+    <button class="btn-primary" onclick="goToPage(2)">Begin →</button>
+  </div>
+</div>
+
+<!-- PAGE 2: Question 1 -->
+<div class="page" id="page2">
+  <div class="progress-wrap">
+    <div class="progress-label">1 of 4</div>
+    <div class="progress-bar"><div class="progress-fill" style="width: 25%"></div></div>
+  </div>
+  <div class="page-inner">
+    <p class="question-text">When you were in school, did you ever raise your hand saying <em>'samajh aa gaya'</em> — but actually understood nothing?</p>
+    <div class="options-list">
+      <button class="option-btn" onclick="selectOption(this, 1, 3)">
+        <span class="option-radio"></span>
+        <span class="option-label">Yes, every single time</span>
+        <span class="option-intensity"><span style="height:8px"></span><span style="height:12px"></span><span style="height:16px"></span></span>
+      </button>
+      <button class="option-btn" onclick="selectOption(this, 1, 3)">
+        <span class="option-radio"></span>
+        <span class="option-label">Sometimes</span>
+        <span class="option-intensity"><span style="height:8px"></span><span style="height:12px"></span><span style="height:10px"></span></span>
+      </button>
+      <button class="option-btn" onclick="selectOption(this, 1, 3)">
+        <span class="option-radio"></span>
+        <span class="option-label">Rarely</span>
+        <span class="option-intensity"><span style="height:8px"></span><span style="height:6px"></span><span style="height:4px"></span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: Question 2 -->
+<div class="page" id="page3">
+  <div class="progress-wrap">
+    <div class="progress-label">2 of 4</div>
+    <div class="progress-bar"><div class="progress-fill" style="width: 50%"></div></div>
+  </div>
+  <div class="page-inner">
+    <p class="question-text">Did that gap in understanding ever affect your grades, your confidence, or your future choices?</p>
+    <div class="options-list">
+      <button class="option-btn" onclick="selectOption(this, 2, 4)">
+        <span class="option-radio"></span>
+        <span class="option-label">Yes, more than I want to admit</span>
+        <span class="option-intensity"><span style="height:8px"></span><span style="height:12px"></span><span style="height:16px"></span></span>
+      </button>
+      <button class="option-btn" onclick="selectOption(this, 2, 4)">
+        <span class="option-radio"></span>
+        <span class="option-label">Somewhat</span>
+        <span class="option-intensity"><span style="height:8px"></span><span style="height:12px"></span><span style="height:10px"></span></span>
+      </button>
+      <button class="option-btn" onclick="selectOption(this, 2, 4)">
+        <span class="option-radio"></span>
+        <span class="option-label">Not really</span>
+        <span class="option-intensity"><span style="height:8px"></span><span style="height:6px"></span><span style="height:4px"></span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: Question 3 -->
+<div class="page" id="page4">
+  <div class="progress-wrap">
+    <div class="progress-label">3 of 4</div>
+    <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
+  </div>
+  <div class="page-inner">
+    <p class="question-text">Do you sometimes wonder if your child is doing the same thing right now — nodding along without truly understanding?</p>
+    <div class="options-list">
+      <button class="option-btn" onclick="selectOption(this, 3, 5)">
+        <span class="option-radio"></span>
+        <span class="option-label">Yes, it worries me</span>
+        <span class="option-intensity"><span style="height:8px"></span><span style="height:12px"></span><span style="height:16px"></span></span>
+      </button>
+      <button class="option-btn" onclick="selectOption(this, 3, 5)">
+        <span class="option-radio"></span>
+        <span class="option-label">I think about it sometimes</span>
+        <span class="option-intensity"><span style="height:8px"></span><span style="height:12px"></span><span style="height:10px"></span></span>
+      </button>
+      <button class="option-btn" onclick="selectOption(this, 3, 5)">
+        <span class="option-radio"></span>
+        <span class="option-label">I hope not</span>
+        <span class="option-intensity"><span style="height:8px"></span><span style="height:6px"></span><span style="height:4px"></span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5: Question 4 -->
+<div class="page" id="page5">
+  <div class="progress-wrap">
+    <div class="progress-label">4 of 4</div>
+    <div class="progress-bar"><div class="progress-fill" style="width: 100%"></div></div>
+  </div>
+  <div class="page-inner">
+    <p class="question-text">Do you believe the language of instruction plays a role in whether a child truly understands or just memorizes?</p>
+    <div class="options-list">
+      <button class="option-btn" onclick="selectOption(this, 4, 6)">
+        <span class="option-radio"></span>
+        <span class="option-label">Absolutely yes</span>
+        <span class="option-intensity"><span style="height:8px"></span><span style="height:12px"></span><span style="height:16px"></span></span>
+      </button>
+      <button class="option-btn" onclick="selectOption(this, 4, 6)">
+        <span class="option-radio"></span>
+        <span class="option-label">Possibly</span>
+        <span class="option-intensity"><span style="height:8px"></span><span style="height:12px"></span><span style="height:10px"></span></span>
+      </button>
+      <button class="option-btn" onclick="selectOption(this, 4, 6)">
+        <span class="option-radio"></span>
+        <span class="option-label">Not sure</span>
+        <span class="option-intensity"><span style="height:8px"></span><span style="height:6px"></span><span style="height:4px"></span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6: Realization -->
+<div class="page" id="page6">
+  <div class="page-inner" style="text-align: left; max-width: 480px;">
+    <p class="reveal-line">You just described the experience of millions of Pakistani students — including yourself.</p>
+    <p class="reveal-line">The problem was never you. The problem was never your child.</p>
+    <p class="reveal-line gold">The problem is a system that teaches in one language and expects understanding in another.</p>
+    <p class="reveal-line">Someone is finally doing something about it.</p>
+    <div class="reveal-btn-wrap">
+      <button class="btn-primary" onclick="goToPage(7)">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 7: Final -->
+<div class="page" id="page7">
+  <div class="page-inner">
+    <p class="final-paragraph">Thank you for being honest. Most parents carry this feeling silently — the worry that their child is sitting in class the same way they once did. Nodding. Pretending. Falling behind quietly.</p>
+    <p class="final-paragraph">You just said out loud what millions feel but never speak.</p>
+    <p class="final-paragraph">That took courage. And your child is lucky to have a parent who cares enough to even think about this.</p>
+    <p class="final-highlight">Join a community of parents who are already changing this.</p>
+    <div class="final-cta">
+      <a href="https://chat.whatsapp.com/H8q5PBchpRNC4TWIeWp49I" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration: none;">Join the Community →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentPage = 1;
+  
+  // Your Google Sheet Web App URL
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwyBLAWFd5HW0Z_H-Vp6hsp0H4kwLLi1ZYBonY-50UJlpudUMEXOHll3GigBBvqhvFB/exec';
+
+  // Store answers
+  const responses = {
+    q1: '',
+    q2: '',
+    q3: '',
+    q4: ''
+  };
+
+  function goToPage(pageNum) {
+    const current = document.getElementById('page' + currentPage);
+    const next = document.getElementById('page' + pageNum);
+
+    current.classList.remove('active');
+
+    setTimeout(() => {
+      next.classList.add('active');
+      currentPage = pageNum;
+
+      if (pageNum === 6) {
+        submitData();
+        startRevealSequence();
+      }
+    }, 500);
+  }
+
+  function selectOption(btn, questionNum, nextPage) {
+    const siblings = btn.parentElement.querySelectorAll('.option-btn');
+    siblings.forEach(s => s.classList.remove('selected', 'pulsing'));
+    btn.classList.add('selected', 'pulsing');
+
+    // Save the answer
+    const answerText = btn.querySelector('.option-label').innerText;
+    responses['q' + questionNum] = answerText;
+
+    setTimeout(() => {
+      goToPage(nextPage);
+    }, 800);
+  }
+
+  function submitData() {
+    // Silently send data to Google Sheets
+    fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(responses)
+    }).catch(e => console.log('Data submission issue:', e));
+  }
+
+  function startRevealSequence() {
+    const lines = document.querySelectorAll('#page6 .reveal-line');
+    const btnWrap = document.querySelector('#page6 .reveal-btn-wrap');
+
+    lines.forEach(l => l.classList.remove('visible'));
+    if (btnWrap) btnWrap.classList.remove('visible');
+
+    lines.forEach((line, index) => {
+      setTimeout(() => {
+        line.classList.add('visible');
+      }, 1200 + (index * 1800));
+    });
+
+    const totalLineDelay = 1200 + (lines.length * 1800) + 800;
+    setTimeout(() => {
+      if (btnWrap) btnWrap.classList.add('visible');
+    }, totalLineDelay);
+  }
+</script>
+
+</body>
+</html>
